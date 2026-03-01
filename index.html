@@ -1,0 +1,1276 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AZKA Football Jersey — Maillots de Football</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bleu: #1A4FBF;
+    --bleu-dark: #0D2E7A;
+    --vert: #16A34A;
+    --vert-light: #22C55E;
+    --blanc: #FFFFFF;
+    --gris-bg: #F7F9FC;
+    --gris-border: #E4EAF2;
+    --gris: #64748B;
+    --gris-dark: #334155;
+    --noir: #0B1629;
+    --or: #F59E0B;
+  }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { font-family: 'DM Sans', sans-serif; background: var(--blanc); color: var(--noir); overflow-x: hidden; }
+
+  /* ===== NAV ===== */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+    background: rgba(255,255,255,0.95); backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--gris-border);
+    padding: 0 60px; height: 64px;
+    display: flex; align-items: center; justify-content: space-between;
+  }
+  .nav-logo { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 16px; color: var(--noir); text-decoration: none; letter-spacing: -0.5px; }
+  .nav-logo span { color: var(--bleu); }
+  .nav-links { display: flex; gap: 36px; list-style: none; }
+  .nav-links a { text-decoration: none; color: var(--gris-dark); font-size: 13px; font-weight: 500; letter-spacing: 0.3px; transition: color 0.2s; }
+  .nav-links a:hover { color: var(--bleu); }
+  .nav-cta { background: var(--noir); color: white !important; padding: 8px 20px; font-weight: 600 !important; letter-spacing: 0.3px; transition: background 0.2s !important; }
+  .nav-cta:hover { background: var(--bleu) !important; color: white !important; }
+
+  /* ===== HERO ===== */
+  .hero {
+    min-height: 100vh; display: grid; grid-template-columns: 1fr 1fr;
+    align-items: center; padding: 100px 60px 60px;
+    position: relative; overflow: hidden;
+  }
+  .hero::after {
+    content: ''; position: absolute; width: 500px; height: 500px; border-radius: 50%;
+    background: radial-gradient(circle, rgba(26,79,191,0.06) 0%, transparent 70%);
+    top: -80px; right: -60px; pointer-events: none;
+  }
+  .hero-left { position: relative; z-index: 1; }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(26,79,191,0.07); color: var(--bleu);
+    padding: 5px 14px; font-size: 11px; font-weight: 600;
+    letter-spacing: 1.5px; text-transform: uppercase; margin-bottom: 28px;
+    border: 1px solid rgba(26,79,191,0.15);
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero-title {
+    font-family: 'Syne', sans-serif; font-size: clamp(36px, 4.5vw, 60px);
+    font-weight: 800; line-height: 1.05; letter-spacing: -2px;
+    margin-bottom: 22px; animation: fadeUp 0.6s 0.1s ease both;
+  }
+  .hero-title .accent { color: var(--bleu); }
+  .hero-title .green { color: var(--vert); }
+  .hero-desc { font-size: 16px; color: var(--gris); line-height: 1.75; max-width: 420px; margin-bottom: 36px; animation: fadeUp 0.6s 0.2s ease both; }
+  .hero-actions { display: flex; gap: 12px; flex-wrap: wrap; animation: fadeUp 0.6s 0.3s ease both; }
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--noir); color: white; padding: 13px 28px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    letter-spacing: 0.3px; transition: all 0.2s;
+  }
+  .btn-primary:hover { background: var(--bleu); transform: translateY(-1px); }
+  .btn-secondary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: transparent; color: var(--noir); padding: 13px 28px;
+    font-size: 14px; font-weight: 600; text-decoration: none;
+    border: 1.5px solid var(--gris-border); transition: all 0.2s;
+  }
+  .btn-secondary:hover { border-color: var(--bleu); color: var(--bleu); }
+  .hero-stats { display: flex; gap: 40px; margin-top: 50px; padding-top: 32px; border-top: 1px solid var(--gris-border); animation: fadeUp 0.6s 0.4s ease both; }
+  .hero-stat-num { font-family: 'Syne', sans-serif; font-size: 26px; font-weight: 800; }
+  .hero-stat-label { font-size: 12px; color: var(--gris); margin-top: 2px; letter-spacing: 0.3px; }
+  .hero-right { position: relative; z-index: 1; display: flex; justify-content: center; align-items: center; animation: fadeUp 0.7s 0.2s ease both; }
+  .hero-visual {
+    width: 440px; height: 440px;
+    background: linear-gradient(145deg, var(--bleu-dark), var(--bleu) 60%, var(--vert));
+    display: flex; flex-direction: column; align-items: center; justify-content: center;
+    position: relative; overflow: hidden;
+    box-shadow: 0 40px 80px rgba(13,46,122,0.25);
+  }
+  .hero-visual::before {
+    content: ''; position: absolute; width: 320px; height: 320px; border-radius: 50%;
+    background: rgba(255,255,255,0.05); top: -80px; right: -80px;
+  }
+  .hero-visual-emoji { font-size: 110px; filter: drop-shadow(0 12px 30px rgba(0,0,0,0.2)); }
+  .hero-visual-text { font-family: 'Syne', sans-serif; font-size: 28px; font-weight: 800; color: white; margin-top: 16px; letter-spacing: -1px; }
+  .hero-visual-sub { font-size: 11px; color: rgba(255,255,255,0.6); letter-spacing: 3px; text-transform: uppercase; margin-top: 6px; }
+  .hero-float {
+    position: absolute; background: white; padding: 10px 16px;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 8px;
+    font-size: 13px; font-weight: 600;
+  }
+  .hero-float.tl { top: -14px; left: -14px; }
+  .hero-float.br { bottom: -14px; right: -14px; color: var(--vert); }
+
+  /* ===== CLUBS TICKER ===== */
+  .ticker { background: var(--noir); padding: 14px 0; overflow: hidden; }
+  .ticker-track { display: flex; gap: 48px; animation: ticker 20s linear infinite; white-space: nowrap; }
+  .ticker-track span { font-size: 13px; color: rgba(255,255,255,0.5); flex-shrink: 0; letter-spacing: 0.5px; font-weight: 500; }
+  .ticker-track span strong { color: rgba(255,255,255,0.85); font-weight: 600; }
+  @keyframes ticker { 0% { transform: translateX(0); } 100% { transform: translateX(-50%); } }
+
+  /* ===== LAYOUT ===== */
+  section { padding: 90px 60px; }
+  .section-label { font-size: 10px; letter-spacing: 3px; text-transform: uppercase; color: var(--gris); font-weight: 600; margin-bottom: 12px; }
+  .section-title { font-family: 'Syne', sans-serif; font-size: 36px; font-weight: 800; letter-spacing: -1px; line-height: 1.1; margin-bottom: 12px; }
+  .section-desc { color: var(--gris); font-size: 15px; max-width: 500px; line-height: 1.65; }
+
+  /* ===== CATALOGUE — STYLE JM WESTON ===== */
+  #catalogue { background: var(--gris-bg); }
+  .filter-bar { display: flex; gap: 0; margin-bottom: 40px; border-bottom: 1px solid var(--gris-border); }
+  .filter-btn {
+    padding: 10px 22px; border: none; background: transparent;
+    font-size: 13px; font-weight: 500; cursor: pointer;
+    color: var(--gris); font-family: 'DM Sans', sans-serif;
+    border-bottom: 2px solid transparent; margin-bottom: -1px;
+    transition: all 0.2s; letter-spacing: 0.3px;
+  }
+  .filter-btn:hover { color: var(--noir); }
+  .filter-btn.active { color: var(--noir); font-weight: 700; border-bottom-color: var(--noir); }
+
+  .maillots-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(270px, 1fr)); gap: 2px; }
+
+  .maillot-card { background: white; overflow: hidden; cursor: pointer; position: relative; transition: all 0.25s; }
+  .maillot-card:hover { box-shadow: 0 8px 32px rgba(0,0,0,0.1); z-index: 1; }
+
+  .maillot-img {
+    height: 280px; display: flex; align-items: center; justify-content: center;
+    background: #F4F6FA; position: relative; overflow: hidden;
+  }
+  .maillot-img-inner { font-size: 100px; transition: transform 0.5s ease; }
+  .maillot-card:hover .maillot-img-inner { transform: scale(1.06); }
+
+  .maillot-badge {
+    position: absolute; top: 14px; left: 14px;
+    background: var(--noir); color: white;
+    font-size: 9px; font-weight: 700; padding: 4px 10px;
+    letter-spacing: 1.5px; text-transform: uppercase;
+  }
+  .maillot-badge.new { background: var(--bleu); }
+  .maillot-badge.stock { background: var(--vert); }
+
+  .maillot-info { padding: 16px 20px 22px; border-top: 1px solid var(--gris-border); }
+  .maillot-meta { font-size: 10px; color: var(--gris); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px; }
+  .maillot-club { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 12px; letter-spacing: -0.3px; }
+
+  .maillot-tailles { display: flex; gap: 5px; margin-bottom: 14px; flex-wrap: wrap; }
+  .taille-pill {
+    height: 28px; min-width: 32px; padding: 0 8px;
+    border: 1px solid var(--gris-border); display: flex; align-items: center; justify-content: center;
+    font-size: 11px; font-weight: 600; color: var(--gris-dark); cursor: pointer; transition: all 0.15s;
+  }
+  .taille-pill:hover { border-color: var(--noir); color: var(--noir); }
+  .taille-pill.selected { background: var(--noir); color: white; border-color: var(--noir); }
+
+  .maillot-footer { display: flex; align-items: center; justify-content: space-between; }
+  .maillot-prix { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 700; color: var(--noir); }
+  .maillot-btn {
+    background: var(--noir); color: white; border: none;
+    padding: 9px 16px; font-size: 11px; font-weight: 700;
+    cursor: pointer; transition: background 0.2s; font-family: 'DM Sans', sans-serif;
+    letter-spacing: 0.8px; text-transform: uppercase; text-decoration: none; display: inline-block;
+  }
+  .maillot-btn:hover { background: var(--bleu); }
+
+  /* ===== À PROPOS ===== */
+  #apropos { display: grid; grid-template-columns: 1fr 1fr; gap: 80px; align-items: center; padding: 90px 60px; }
+  .apropos-visual {
+    background: linear-gradient(145deg, var(--bleu-dark), var(--bleu), var(--vert));
+    padding: 50px 40px; text-align: center; position: relative; overflow: hidden;
+    box-shadow: 0 20px 60px rgba(26,79,191,0.2);
+  }
+  .apropos-visual::before { content: ''; position: absolute; width: 250px; height: 250px; border-radius: 50%; background: rgba(255,255,255,0.05); top: -60px; right: -60px; }
+  .apropos-avatar { font-size: 80px; margin-bottom: 16px; display: block; }
+  .apropos-name { font-family: 'Syne', sans-serif; font-size: 22px; font-weight: 800; color: white; }
+  .apropos-role { color: rgba(255,255,255,0.7); font-size: 14px; margin-top: 4px; }
+  .apropos-chips { display: flex; flex-wrap: wrap; gap: 8px; justify-content: center; margin-top: 24px; }
+  .apropos-chip { background: rgba(255,255,255,0.12); color: white; padding: 5px 12px; font-size: 12px; border: 1px solid rgba(255,255,255,0.2); }
+  .apropos-content .section-title { margin-bottom: 20px; }
+  .apropos-text { color: var(--gris); font-size: 15px; line-height: 1.75; margin-bottom: 14px; }
+  .apropos-vals { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 28px; }
+  .apropos-val { background: var(--gris-bg); padding: 16px; border: 1px solid var(--gris-border); }
+  .apropos-val-icon { font-size: 20px; margin-bottom: 6px; }
+  .apropos-val-title { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 13px; }
+  .apropos-val-desc { font-size: 12px; color: var(--gris); margin-top: 3px; }
+
+  /* ===== CONTACT ===== */
+  #contact { background: var(--gris-bg); }
+  .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  .contact-card { background: white; padding: 30px; border: 1px solid var(--gris-border); transition: all 0.25s; }
+  .contact-card:hover { border-color: var(--bleu); box-shadow: 0 6px 24px rgba(26,79,191,0.08); }
+  .contact-card.wa { border-top: 3px solid #25D366; }
+  .contact-card.fb { border-top: 3px solid #1877F2; }
+  .contact-card.tk { border-top: 3px solid #010101; }
+  .contact-card.ig { border-top: 3px solid #DD2A7B; }
+  .contact-icon { width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; font-size: 20px; font-weight: 800; color: white; font-family: 'Syne', sans-serif; margin-bottom: 14px; }
+  .bg-wa { background: #25D366; } .bg-fb { background: #1877F2; } .bg-tk { background: #010101; }
+  .bg-ig { background: linear-gradient(135deg, #F58529, #DD2A7B, #8134AF); }
+  .contact-platform { font-family: 'Syne', sans-serif; font-size: 16px; font-weight: 700; margin-bottom: 5px; }
+  .contact-handle { font-size: 13px; color: var(--gris); margin-bottom: 16px; }
+  .contact-link { display: inline-flex; align-items: center; gap: 6px; color: var(--bleu); font-size: 13px; font-weight: 600; text-decoration: none; transition: gap 0.2s; }
+  .contact-link:hover { gap: 10px; }
+
+  /* ===== CTA ===== */
+  .cta-banner { background: var(--noir); padding: 80px 60px; text-align: center; position: relative; overflow: hidden; }
+  .cta-banner::before { content: '⚽'; position: absolute; font-size: 260px; opacity: 0.04; top: -50px; right: -30px; }
+  .cta-banner h2 { font-family: 'Syne', sans-serif; font-size: 40px; font-weight: 800; color: white; margin-bottom: 12px; letter-spacing: -1px; position: relative; z-index: 1; }
+  .cta-banner p { color: rgba(255,255,255,0.6); font-size: 16px; margin-bottom: 32px; position: relative; z-index: 1; }
+  .btn-white { display: inline-flex; align-items: center; gap: 10px; background: white; color: var(--noir); padding: 14px 32px; font-size: 14px; font-weight: 700; text-decoration: none; transition: all 0.2s; position: relative; z-index: 1; letter-spacing: 0.3px; }
+  .btn-white:hover { background: var(--bleu); color: white; transform: translateY(-1px); }
+
+  /* ===== FOOTER ===== */
+  footer { background: var(--noir); padding: 36px 60px; display: flex; justify-content: space-between; align-items: center; border-top: 1px solid rgba(255,255,255,0.08); }
+  .footer-logo { font-family: 'Syne', sans-serif; font-size: 15px; font-weight: 800; color: white; text-decoration: none; }
+  .footer-logo span { color: var(--bleu); }
+  .footer-copy { font-size: 12px; color: rgba(255,255,255,0.3); letter-spacing: 0.3px; }
+  .footer-links { display: flex; gap: 24px; }
+  .footer-links a { font-size: 12px; color: rgba(255,255,255,0.4); text-decoration: none; transition: color 0.2s; letter-spacing: 0.3px; }
+  .footer-links a:hover { color: white; }
+
+  /* ===== MODAL COMMANDE ===== */
+  .modal-overlay {
+    position: fixed; inset: 0; background: rgba(11,22,41,0.75);
+    backdrop-filter: blur(8px); z-index: 999;
+    display: none; align-items: center; justify-content: center; padding: 20px;
+  }
+  .modal-overlay.open { display: flex; }
+  .modal {
+    background: white; width: 100%; max-width: 540px;
+    animation: fadeUp 0.3s ease; position: relative;
+    max-height: 90vh; overflow-y: auto;
+  }
+
+  /* Header modal style luxury */
+  .modal-header {
+    background: var(--noir); padding: 28px 32px;
+    display: flex; justify-content: space-between; align-items: center;
+  }
+  .modal-header-left {}
+  .modal-header-brand { font-family: 'Syne', sans-serif; font-size: 13px; font-weight: 700; color: rgba(255,255,255,0.5); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 4px; }
+  .modal-header-title { font-family: 'Syne', sans-serif; font-size: 20px; font-weight: 800; color: white; letter-spacing: -0.5px; }
+  .modal-close { background: none; border: none; color: rgba(255,255,255,0.5); cursor: pointer; font-size: 20px; line-height: 1; transition: color 0.2s; }
+  .modal-close:hover { color: white; }
+
+  .modal-body { padding: 28px 32px; }
+
+  /* Produit sélectionné */
+  .modal-product {
+    display: flex; align-items: center; gap: 16px;
+    background: var(--gris-bg); padding: 16px; margin-bottom: 24px;
+    border: 1px solid var(--gris-border);
+  }
+  .modal-product-emoji { font-size: 44px; }
+  .modal-product-meta { font-size: 10px; letter-spacing: 2px; text-transform: uppercase; color: var(--gris); margin-bottom: 3px; }
+  .modal-product-name { font-family: 'Syne', sans-serif; font-weight: 700; font-size: 16px; }
+  .modal-product-taille { font-size: 13px; color: var(--bleu); font-weight: 600; margin-top: 2px; }
+
+  /* Sections du formulaire */
+  .modal-section { margin-bottom: 22px; }
+  .modal-section-title {
+    font-size: 10px; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--gris); font-weight: 600; margin-bottom: 12px;
+    padding-bottom: 8px; border-bottom: 1px solid var(--gris-border);
+  }
+
+  /* Sélection taille dans modal */
+  .modal-tailles { display: flex; gap: 8px; flex-wrap: wrap; }
+  .modal-taille-btn {
+    width: 44px; height: 44px; border: 1.5px solid var(--gris-border);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 12px; font-weight: 600; cursor: pointer;
+    transition: all 0.15s; background: white; color: var(--gris-dark);
+    font-family: 'DM Sans', sans-serif;
+  }
+  .modal-taille-btn:hover { border-color: var(--noir); color: var(--noir); }
+  .modal-taille-btn.active { background: var(--noir); color: white; border-color: var(--noir); }
+
+  /* Quantité */
+  .qty-selector { display: flex; align-items: center; gap: 0; }
+  .qty-btn {
+    width: 40px; height: 40px; border: 1.5px solid var(--gris-border);
+    background: white; font-size: 18px; cursor: pointer; display: flex;
+    align-items: center; justify-content: center; transition: all 0.15s;
+    color: var(--gris-dark); font-family: 'DM Sans', sans-serif;
+  }
+  .qty-btn:hover { background: var(--gris-bg); }
+  .qty-display {
+    width: 52px; height: 40px; border-top: 1.5px solid var(--gris-border);
+    border-bottom: 1.5px solid var(--gris-border); display: flex;
+    align-items: center; justify-content: center; font-family: 'Syne', sans-serif;
+    font-weight: 700; font-size: 16px;
+  }
+
+  /* Livraison Côte d'Ivoire */
+  .modal-select {
+    width: 100%; padding: 11px 14px; border: 1.5px solid var(--gris-border);
+    font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--noir);
+    outline: none; transition: border-color 0.2s; background: white;
+    cursor: pointer; appearance: none;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath fill='%23666' d='M1 1l5 5 5-5'/%3E%3C/svg%3E");
+    background-repeat: no-repeat; background-position: right 14px center;
+  }
+  .modal-select:focus { border-color: var(--noir); }
+  .modal-input {
+    width: 100%; padding: 11px 14px; border: 1.5px solid var(--gris-border);
+    font-size: 14px; font-family: 'DM Sans', sans-serif; color: var(--noir);
+    outline: none; transition: border-color 0.2s; background: white;
+  }
+  .modal-input:focus { border-color: var(--noir); }
+  .modal-input-group { margin-bottom: 12px; }
+  .modal-input-label { font-size: 11px; font-weight: 600; color: var(--gris-dark); margin-bottom: 6px; display: block; letter-spacing: 0.3px; }
+
+  /* Frais livraison */
+  .livraison-info {
+    background: rgba(22,163,74,0.06); border: 1px solid rgba(22,163,74,0.2);
+    padding: 12px 14px; margin-top: 10px; display: none; align-items: center; gap: 10px;
+  }
+  .livraison-info.visible { display: flex; }
+  .livraison-info-text { font-size: 13px; color: var(--vert); font-weight: 500; }
+
+  /* Récap commande */
+  .order-recap {
+    background: var(--gris-bg); border: 1px solid var(--gris-border);
+    padding: 16px; margin-bottom: 20px;
+  }
+  .order-recap-row { display: flex; justify-content: space-between; align-items: center; padding: 5px 0; font-size: 13px; }
+  .order-recap-row .label { color: var(--gris); }
+  .order-recap-row .value { font-weight: 600; }
+  .order-recap-divider { border: none; border-top: 1px solid var(--gris-border); margin: 8px 0; }
+  .order-recap-total { font-family: 'Syne', sans-serif; font-weight: 800; font-size: 15px; }
+
+  /* Bouton WhatsApp */
+  .modal-wa-btn {
+    display: flex; align-items: center; justify-content: center; gap: 10px;
+    width: 100%; background: #25D366; color: white;
+    padding: 15px; font-size: 14px; font-weight: 700; letter-spacing: 0.5px;
+    text-transform: uppercase; border: none; cursor: pointer; transition: all 0.2s;
+    font-family: 'DM Sans', sans-serif;
+  }
+  .modal-wa-btn:hover { background: #1da855; transform: translateY(-1px); box-shadow: 0 6px 20px rgba(37,211,102,0.3); }
+
+  /* ===== ANIMATIONS ===== */
+  @keyframes fadeUp { from { opacity: 0; transform: translateY(20px); } to { opacity: 1; transform: translateY(0); } }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    nav { padding: 0 20px; }
+    .nav-links { display: none; }
+    .hero { grid-template-columns: 1fr; padding: 90px 24px 50px; }
+    .hero-right { display: none; }
+    section { padding: 60px 24px; }
+    #apropos { grid-template-columns: 1fr; padding: 60px 24px; gap: 36px; }
+    .contact-grid { grid-template-columns: 1fr; }
+    .cta-banner { padding: 60px 24px; }
+    .cta-banner h2 { font-size: 28px; }
+    footer { flex-direction: column; gap: 16px; padding: 28px 24px; text-align: center; }
+    .footer-links { justify-content: center; }
+    .section-title { font-size: 26px; }
+    .modal { max-width: 100%; }
+    .modal-body { padding: 22px 20px; }
+    .modal-header { padding: 22px 20px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a href="#" class="nav-logo">AZKA <span>Football Jersey</span></a>
+  <ul class="nav-links">
+    <li><a href="#catalogue">Catalogue</a></li>
+    <li><a href="#apropos">À propos</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#contact" class="nav-cta">📲 Commander</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="accueil">
+  <div class="hero-left">
+    <div class="hero-badge">⚽ Saison 2025 / 2026</div>
+    <h1 class="hero-title">Le maillot<br>de ton <span class="accent">club</span><br><span class="green">livré chez toi</span></h1>
+    <p class="hero-desc">AZKA Football Jersey propose les maillots de tous les grands clubs du monde. Commande en ligne, livraison dans toute la Côte d'Ivoire.</p>
+    <div class="hero-actions">
+      <a href="#catalogue" class="btn-primary">⚽ Voir le catalogue</a>
+      <a href="#contact" class="btn-secondary">📲 Nous contacter</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">50+</div><div class="hero-stat-label">Clubs disponibles</div></div>
+      <div><div class="hero-stat-num">100%</div><div class="hero-stat-label">Qualité garantie</div></div>
+      <div><div class="hero-stat-num">48h</div><div class="hero-stat-label">Livraison CI</div></div>
+    </div>
+  </div>
+  <div class="hero-right">
+    <div style="position:relative;">
+      <div class="hero-visual">
+        <div class="hero-visual-emoji">👕</div>
+        <div class="hero-visual-text">AZKA Football Jersey</div>
+        <div class="hero-visual-sub">Maillots · Football</div>
+      </div>
+      <div class="hero-float tl">⚽ Nouveau stock</div>
+      <div class="hero-float br">✅ Livraison CI</div>
+    </div>
+  </div>
+</section>
+
+<!-- TICKER -->
+<div class="ticker">
+  <div class="ticker-track">
+    <span><strong>PSG</strong></span><span><strong>Real Madrid</strong></span><span><strong>Barcelona</strong></span>
+    <span><strong>Man United</strong></span><span><strong>Chelsea</strong></span><span><strong>Arsenal</strong></span>
+    <span><strong>Bayern Munich</strong></span><span><strong>Juventus</strong></span><span><strong>Inter Milan</strong></span>
+    <span><strong>Dortmund</strong></span><span><strong>Sénégal 🇸🇳</strong></span><span><strong>Burkina Faso 🇧🇫</strong></span>
+    <span><strong>Côte d'Ivoire 🇨🇮</strong></span><span><strong>Maroc 🇲🇦</strong></span><span><strong>Liverpool</strong></span>
+    <span><strong>PSG</strong></span><span><strong>Real Madrid</strong></span><span><strong>Barcelona</strong></span>
+    <span><strong>Man United</strong></span><span><strong>Chelsea</strong></span><span><strong>Arsenal</strong></span>
+    <span><strong>Bayern Munich</strong></span><span><strong>Juventus</strong></span><span><strong>Inter Milan</strong></span>
+    <span><strong>Dortmund</strong></span><span><strong>Sénégal 🇸🇳</strong></span><span><strong>Burkina Faso 🇧🇫</strong></span>
+    <span><strong>Côte d'Ivoire 🇨🇮</strong></span><span><strong>Maroc 🇲🇦</strong></span><span><strong>Liverpool</strong></span>
+  </div>
+</div>
+
+<!-- CATALOGUE -->
+<section id="catalogue">
+  <div style="display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:32px;">
+    <div>
+      <div class="section-label">Collection 2025 / 2026</div>
+      <h2 class="section-title">Nos Maillots</h2>
+    </div>
+    <div style="font-size:13px; color:var(--gris);">20 articles</div>
+  </div>
+
+  <div class="filter-bar">
+    <button class="filter-btn active" onclick="filterMaillots('tous', this)">Tous (23)</button>
+    <button class="filter-btn" onclick="filterMaillots('premier', this)">🏴󠁧󠁢󠁥󠁮󠁧󠁿 Premier League</button>
+    <button class="filter-btn" onclick="filterMaillots('liga', this)">🇪🇸 La Liga</button>
+    <button class="filter-btn" onclick="filterMaillots('serie', this)">🇮🇹 Serie A</button>
+    <button class="filter-btn" onclick="filterMaillots('ligue1', this)">🇫🇷 Ligue 1</button>
+    <button class="filter-btn" onclick="filterMaillots('bundesliga', this)">🇩🇪 Bundesliga</button>
+    <button class="filter-btn" onclick="filterMaillots('afrique', this)">🌍 Nations</button>
+    <button class="filter-btn" onclick="filterMaillots('autre', this)">⚽ Autres</button>
+  </div>
+
+  <div class="maillots-grid" id="maillots-grid">
+
+    <!-- 1. Barcelona 4th 2025/26 -->
+    <div class="maillot-card" data-cat="liga">
+      <div class="maillot-img">
+        <img src="imgs/956370.jpg" alt="Barcelona 4th 2025/26" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge new">Nouveau</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">La Liga · 4ème maillot</div>
+        <div class="maillot-club">Barcelona 2025/26</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Barcelona 4th 2025/26','imgs/956370.jpg','La Liga · 4ème maillot',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. AC Milan x Off-White -->
+    <div class="maillot-card" data-cat="serie">
+      <div class="maillot-img">
+        <img src="imgs/956406.jpg" alt="AC Milan x Off-White" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge stock">En stock</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Serie A · Édition Spéciale</div>
+        <div class="maillot-club">AC Milan x Off-White</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('AC Milan x Off-White','imgs/956406.jpg','Serie A · Édition Spéciale',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Manchester City Domicile -->
+    <div class="maillot-card" data-cat="premier">
+      <div class="maillot-img">
+        <img src="imgs/956396.jpg" alt="Manchester City Domicile" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge stock">En stock</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Premier League · Domicile</div>
+        <div class="maillot-club">Manchester City 2025/26</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Manchester City Domicile 2025/26','imgs/956396.jpg','Premier League · Domicile',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4. Portugal Domicile -->
+    <div class="maillot-card" data-cat="afrique">
+      <div class="maillot-img" style="background:#eee;">
+        <img src="imgs/951829.jpg" alt="Portugal Domicile" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge stock">En stock</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Équipe Nationale 🇵🇹</div>
+        <div class="maillot-club">Portugal — Domicile</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Portugal — Domicile','imgs/951829.jpg','Équipe Nationale',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5. Real Madrid (ancien domicile blanc/jaune) -->
+    <div class="maillot-card" data-cat="liga">
+      <div class="maillot-img">
+        <img src="imgs/944057.jpg" alt="Real Madrid Domicile" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge stock">En stock</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">La Liga · Domicile</div>
+        <div class="maillot-club">Real Madrid — Domicile</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Real Madrid — Domicile','imgs/944057.jpg','La Liga · Domicile',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6. Liverpool Extérieur vert turquoise -->
+    <div class="maillot-card" data-cat="premier">
+      <div class="maillot-img" style="background:#eee;">
+        <img src="imgs/938485.webp" alt="Liverpool Extérieur" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge new">Nouveau</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Premier League · Extérieur</div>
+        <div class="maillot-club">Liverpool — Extérieur</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Liverpool — Extérieur','imgs/938485.webp','Premier League · Extérieur',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7. Barcelona 3rd Orange -->
+    <div class="maillot-card" data-cat="liga">
+      <div class="maillot-img">
+        <img src="imgs/933440.jpg" alt="Barcelona 3rd Orange" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge new">Nouveau</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">La Liga · 3ème maillot</div>
+        <div class="maillot-club">Barcelona — 3rd Orange</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Barcelona 3rd Orange','imgs/933440.jpg','La Liga · 3ème maillot',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 8. Napoli Domicile bleu ciel -->
+    <div class="maillot-card" data-cat="serie">
+      <div class="maillot-img">
+        <img src="imgs/933436.jpg" alt="Napoli Domicile" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge stock">En stock</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Serie A · Domicile</div>
+        <div class="maillot-club">Napoli — Domicile</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Napoli — Domicile','imgs/933436.jpg','Serie A · Domicile',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 9. Bayern Munich Extérieur blanc/vert -->
+    <div class="maillot-card" data-cat="bundesliga">
+      <div class="maillot-img" style="background:#eee;">
+        <img src="imgs/933439.jpg" alt="Bayern Munich Extérieur" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge new">Nouveau</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Bundesliga · Extérieur</div>
+        <div class="maillot-club">Bayern Munich — Extérieur</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Bayern Munich — Extérieur','imgs/933439.jpg','Bundesliga · Extérieur',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 10. Real Madrid Extérieur bleu -->
+    <div class="maillot-card" data-cat="liga">
+      <div class="maillot-img" style="background:#eee;">
+        <img src="imgs/926196.jpg" alt="Real Madrid Extérieur Bleu" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge stock">En stock</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">La Liga · Extérieur</div>
+        <div class="maillot-club">Real Madrid — Extérieur Bleu</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Real Madrid — Extérieur Bleu','imgs/926196.jpg','La Liga · Extérieur',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 11. OM Extérieur bleu -->
+    <div class="maillot-card" data-cat="ligue1">
+      <div class="maillot-img">
+        <img src="imgs/926181.jpg" alt="Olympique de Marseille Extérieur" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge stock">En stock</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Ligue 1 · Extérieur</div>
+        <div class="maillot-club">Olympique de Marseille</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Olympique de Marseille — Extérieur','imgs/926181.jpg','Ligue 1 · Extérieur',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 12. Benfica Extérieur -->
+    <div class="maillot-card" data-cat="autre">
+      <div class="maillot-img" style="background:#eee;">
+        <img src="imgs/926195.jpg" alt="Benfica Extérieur" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge stock">En stock</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Liga Portugal · Extérieur</div>
+        <div class="maillot-club">Benfica — Extérieur</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Benfica — Extérieur','imgs/926195.jpg','Liga Portugal · Extérieur',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 13. AC Milan 3rd Rose/Violet -->
+    <div class="maillot-card" data-cat="serie">
+      <div class="maillot-img" style="background:#eee;">
+        <img src="imgs/926180.webp" alt="AC Milan 3rd Rose" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge new">Nouveau</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Serie A · 3ème maillot</div>
+        <div class="maillot-club">AC Milan — 3rd Rose</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('AC Milan 3rd Rose','imgs/926180.webp','Serie A · 3ème maillot',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 14. Porto Extérieur crème -->
+    <div class="maillot-card" data-cat="autre">
+      <div class="maillot-img" style="background:#eee;">
+        <img src="imgs/926179.webp" alt="Porto Extérieur" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge stock">En stock</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Liga Portugal · Extérieur</div>
+        <div class="maillot-club">Porto — Extérieur</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Porto — Extérieur','imgs/926179.webp','Liga Portugal · Extérieur',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 15. Napoli Extérieur blanc/or -->
+    <div class="maillot-card" data-cat="serie">
+      <div class="maillot-img" style="background:#eee;">
+        <img src="imgs/926176.webp" alt="Napoli Extérieur" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge stock">En stock</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Serie A · Extérieur</div>
+        <div class="maillot-club">Napoli — Extérieur</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Napoli — Extérieur','imgs/926176.webp','Serie A · Extérieur',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 16. Arsenal Extérieur blanc/bordeaux -->
+    <div class="maillot-card" data-cat="premier">
+      <div class="maillot-img" style="background:#eee;">
+        <img src="imgs/926173.jpg" alt="Arsenal Extérieur" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge new">Nouveau</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Premier League · Extérieur</div>
+        <div class="maillot-club">Arsenal — Extérieur</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Arsenal — Extérieur','imgs/926173.jpg','Premier League · Extérieur',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 17. Bayer Leverkusen Extérieur rose -->
+    <div class="maillot-card" data-cat="bundesliga">
+      <div class="maillot-img" style="background:#eee;">
+        <img src="imgs/926131.webp" alt="Bayer Leverkusen Rose" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge stock">En stock</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Bundesliga · Extérieur</div>
+        <div class="maillot-club">Bayer Leverkusen — Rose</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Bayer Leverkusen — Rose','imgs/926131.webp','Bundesliga · Extérieur',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 18. Liverpool 3rd turquoise -->
+    <div class="maillot-card" data-cat="premier">
+      <div class="maillot-img" style="background:#eee;">
+        <img src="imgs/926123.webp" alt="Liverpool 3rd Turquoise" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge new">Nouveau</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Premier League · 3ème maillot</div>
+        <div class="maillot-club">Liverpool — 3rd Turquoise</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Liverpool 3rd Turquoise','imgs/926123.webp','Premier League · 3ème maillot',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 19. Sénégal blanc/vert/or -->
+    <div class="maillot-card" data-cat="afrique">
+      <div class="maillot-img" style="background:#eee;">
+        <img src="imgs/926132.jpg" alt="Sénégal" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge stock">En stock</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Équipe Nationale 🇸🇳</div>
+        <div class="maillot-club">Sénégal — Extérieur</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Sénégal — Extérieur','imgs/926132.jpg','Équipe Nationale',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 20. Real Madrid Domicile 2025/26 blanc/vert -->
+    <div class="maillot-card" data-cat="liga">
+      <div class="maillot-img">
+        <img src="imgs/956382.jpg" alt="Real Madrid Domicile 2025/26" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge new">Nouveau</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">La Liga · Domicile</div>
+        <div class="maillot-club">Real Madrid 2025/26</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Real Madrid Domicile 2025/26','imgs/956382.jpg','La Liga · Domicile',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 21. Real Madrid Violet -->
+    <div class="maillot-card" data-cat="liga">
+      <div class="maillot-img">
+        <img src="imgs/740241.jpg" alt="Real Madrid Violet" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge new">Nouveau</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">La Liga · Édition Spéciale</div>
+        <div class="maillot-club">Real Madrid — Violet</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Real Madrid Violet Adidas Originals','imgs/740241.jpg','La Liga · Édition Spéciale',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 22. Manchester United Snapdragon -->
+    <div class="maillot-card" data-cat="premier">
+      <div class="maillot-img">
+        <img src="imgs/1072471.jpg" alt="Manchester United Snapdragon" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge stock">En stock</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Premier League · Domicile</div>
+        <div class="maillot-club">Manchester United — Snapdragon</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#1A4FBF;letter-spacing:1px;text-transform:uppercase;">Version Player</span><div class="maillot-prix">10 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Manchester United Snapdragon','imgs/1072471.jpg','Premier League · Domicile',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- 23. Côte d'Ivoire Extérieur -->
+    <div class="maillot-card" data-cat="afrique">
+      <div class="maillot-img">
+        <img src="imgs/669647.jpg" alt="Côte d'Ivoire Extérieur" style="width:100%;height:100%;object-fit:cover;">
+        <span class="maillot-badge new">Nouveau</span>
+      </div>
+      <div class="maillot-info">
+        <div class="maillot-meta">Équipe Nationale 🇨🇮</div>
+        <div class="maillot-club">Côte d'Ivoire — Extérieur</div>
+        <div class="maillot-tailles">
+          <div class="taille-pill" onclick="selectTaille(this)">S</div><div class="taille-pill" onclick="selectTaille(this)">M</div><div class="taille-pill" onclick="selectTaille(this)">L</div><div class="taille-pill" onclick="selectTaille(this)">XL</div><div class="taille-pill" onclick="selectTaille(this)">XXL</div>
+        </div>
+        <div class="maillot-footer">
+          <div style="display:flex;flex-direction:column;gap:3px;"><span style="font-size:10px;font-weight:700;color:#16A34A;letter-spacing:1px;text-transform:uppercase;">Version Supporteur</span><div class="maillot-prix">7 000 FCFA</div></div>
+          <button class="maillot-btn" onclick="openModal('Côte d Ivoire Extérieur','imgs/669647.jpg','Équipe Nationale',this.closest('.maillot-card'))">Commander</button>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<!-- À PROPOS -->
+<section id="apropos">
+  <div class="apropos-visual">
+    <span class="apropos-avatar">👨‍💼</span>
+    <div class="apropos-name">AZKA Football Jersey</div>
+    <div class="apropos-role">Fondateur · Spécialiste Maillots</div>
+    <div class="apropos-chips">
+      <span class="apropos-chip">⚽ Passionné de foot</span>
+      <span class="apropos-chip">🛍️ Vente en ligne</span>
+      <span class="apropos-chip">🚚 Livraison CI</span>
+    </div>
+  </div>
+  <div class="apropos-content">
+    <div class="section-label">Notre histoire</div>
+    <h2 class="section-title">La passion du football,<br>le sens du commerce</h2>
+    <p class="apropos-text">AZKA Football Jersey est né d'une passion pour le football et d'une envie de rendre les maillots de qualité accessibles à tous, partout en Côte d'Ivoire.</p>
+    <p class="apropos-text">Chaque maillot est sélectionné avec soin. Notre objectif : te livrer rapidement et de façon fiable, directement via WhatsApp.</p>
+    <div class="apropos-vals">
+      <div class="apropos-val"><div class="apropos-val-icon">✅</div><div class="apropos-val-title">Qualité garantie</div><div class="apropos-val-desc">Chaque maillot vérifié avant envoi</div></div>
+      <div class="apropos-val"><div class="apropos-val-icon">💰</div><div class="apropos-val-title">Prix abordables</div><div class="apropos-val-desc">Les meilleurs prix du marché</div></div>
+      <div class="apropos-val"><div class="apropos-val-icon">🚚</div><div class="apropos-val-title">Livraison partout</div><div class="apropos-val-desc">Toutes communes de Côte d'Ivoire</div></div>
+      <div class="apropos-val"><div class="apropos-val-icon">💬</div><div class="apropos-val-title">Réponse rapide</div><div class="apropos-val-desc">Disponible tous les jours</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div style="margin-bottom:40px;">
+    <div class="section-label">Nous joindre</div>
+    <h2 class="section-title">Commande & Contact</h2>
+    <p class="section-desc">Choisis ta plateforme pour passer commande ou poser une question.</p>
+  </div>
+  <div class="contact-grid">
+    <div class="contact-card wa">
+      <div class="contact-icon bg-wa">W</div>
+      <div class="contact-platform">WhatsApp Business</div>
+      <div class="contact-handle">+225 05 96 69 63 99 · Réponse rapide</div>
+      <a href="https://wa.me/2250596696399" class="contact-link">📲 Envoyer un message →</a>
+    </div>
+    <div class="contact-card fb">
+      <div class="contact-icon bg-fb">f</div>
+      <div class="contact-platform">Facebook</div>
+      <div class="contact-handle">@AZKAShop · Publications & commandes</div>
+      <a href="https://facebook.com/AZKAShop" class="contact-link">📘 Voir la page →</a>
+    </div>
+    <div class="contact-card tk">
+      <div class="contact-icon bg-tk">T</div>
+      <div class="contact-platform">TikTok</div>
+      <div class="contact-handle">@azka.shop · Vidéos & nouveautés</div>
+      <a href="https://tiktok.com/@azka.shop" class="contact-link">🎵 Voir le profil →</a>
+    </div>
+    <div class="contact-card ig">
+      <div class="contact-icon bg-ig">▲</div>
+      <div class="contact-platform">Instagram</div>
+      <div class="contact-handle">@azka.shop · Photos des maillots</div>
+      <a href="https://instagram.com/azka.shop" class="contact-link">📸 Voir le profil →</a>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div class="cta-banner">
+  <h2>Ton maillot t'attend ⚽</h2>
+  <p>Commande maintenant, livraison dans toute la Côte d'Ivoire</p>
+  <a href="https://wa.me/2250596696399" class="btn-white">📲 Commander sur WhatsApp</a>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <a href="#" class="footer-logo">AZKA <span>Football Jersey</span></a>
+  <div class="footer-copy">© 2025 AZKA Football Jersey</div>
+  <div class="footer-links">
+    <a href="#catalogue">Catalogue</a>
+    <a href="#apropos">À propos</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<!-- ===== MODAL COMMANDE ===== -->
+<div class="modal-overlay" id="modal" onclick="if(event.target===this)closeModal()">
+  <div class="modal">
+
+    <div class="modal-header">
+      <div class="modal-header-left">
+        <div class="modal-header-brand">AZKA Football Jersey</div>
+        <div class="modal-header-title">Passer commande</div>
+      </div>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+
+    <div class="modal-body">
+
+      <!-- Produit -->
+      <div class="modal-product">
+        <div id="modal-emoji-wrapper" style="width:70px;height:70px;border-radius:6px;overflow:hidden;flex-shrink:0;"></div>
+        <div>
+          <div class="modal-product-meta" id="modal-meta">Ligue 1</div>
+          <div class="modal-product-name" id="modal-name">Maillot</div>
+          <div style="display:flex;align-items:center;gap:8px;margin-top:5px;">
+            <span id="modal-version-badge" style="font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;padding:2px 8px;border-radius:3px;"></span>
+            <span id="modal-price" style="font-family:'Syne',sans-serif;font-weight:800;font-size:15px;color:#0B1629;"></span>
+          </div>
+          <div class="modal-product-taille" id="modal-taille-selected">Taille : non sélectionnée</div>
+        </div>
+      </div>
+
+      <!-- Taille -->
+      <div class="modal-section">
+        <div class="modal-section-title">Sélectionner la taille</div>
+        <div class="modal-tailles" id="modal-tailles">
+          <button class="modal-taille-btn" onclick="setTaille('S',this)">S</button>
+          <button class="modal-taille-btn" onclick="setTaille('M',this)">M</button>
+          <button class="modal-taille-btn" onclick="setTaille('L',this)">L</button>
+          <button class="modal-taille-btn" onclick="setTaille('XL',this)">XL</button>
+          <button class="modal-taille-btn" onclick="setTaille('XXL',this)">XXL</button>
+        </div>
+      </div>
+
+      <!-- Quantité -->
+      <div class="modal-section">
+        <div class="modal-section-title">Quantité</div>
+        <div class="qty-selector">
+          <button class="qty-btn" onclick="changeQty(-1)">−</button>
+          <div class="qty-display" id="qty-display">1</div>
+          <button class="qty-btn" onclick="changeQty(1)">+</button>
+        </div>
+      </div>
+
+      <!-- Livraison -->
+      <div class="modal-section">
+        <div class="modal-section-title">Adresse de livraison — Côte d'Ivoire</div>
+
+        <div class="modal-input-group">
+          <label class="modal-input-label">Ville / District</label>
+          <select class="modal-select" id="ville-select" onchange="updateCommunes()">
+            <option value="">— Choisir une ville —</option>
+            <option value="Abidjan">Abidjan</option>
+            <option value="Bouaké">Bouaké</option>
+            <option value="Daloa">Daloa</option>
+            <option value="San-Pédro">San-Pédro</option>
+            <option value="Yamoussoukro">Yamoussoukro</option>
+            <option value="Korhogo">Korhogo</option>
+            <option value="Man">Man</option>
+            <option value="Gagnoa">Gagnoa</option>
+            <option value="Divo">Divo</option>
+            <option value="Abengourou">Abengourou</option>
+            <option value="Autre">Autre ville</option>
+          </select>
+        </div>
+
+        <div class="modal-input-group">
+          <label class="modal-input-label">Commune / Quartier</label>
+          <select class="modal-select" id="commune-select" onchange="updateLivraisonInfo()">
+            <option value="">— Choisir d'abord une ville —</option>
+          </select>
+        </div>
+
+        <div class="livraison-info" id="livraison-info">
+          <span>🚚</span>
+          <span class="livraison-info-text" id="livraison-info-text">Livraison disponible dans votre zone</span>
+        </div>
+
+        <div class="modal-input-group" style="margin-top:12px;">
+          <label class="modal-input-label">Précision sur l'adresse (optionnel)</label>
+          <input class="modal-input" type="text" id="adresse-detail" placeholder="Ex: près de la pharmacie, rue...">
+        </div>
+      </div>
+
+      <!-- Récap -->
+      <div class="order-recap" id="order-recap" style="display:none;">
+        <div class="modal-section-title" style="border:none;padding:0;margin-bottom:10px;">Récapitulatif</div>
+        <div class="order-recap-row"><span class="label">Maillot</span><span class="value" id="recap-maillot">—</span></div>
+        <div class="order-recap-row"><span class="label">Version</span><span class="value" id="recap-version">—</span></div>
+        <div class="order-recap-row"><span class="label">Prix unitaire</span><span class="value" id="recap-prix">—</span></div>
+        <div class="order-recap-row"><span class="label">Taille</span><span class="value" id="recap-taille">—</span></div>
+        <div class="order-recap-row"><span class="label">Quantité</span><span class="value" id="recap-qty">—</span></div>
+        <div class="order-recap-row"><span class="label">Livraison</span><span class="value" id="recap-livraison">—</span></div>
+      </div>
+
+      <button class="modal-wa-btn" onclick="sendWhatsApp()">
+        <span>📲</span> Confirmer sur WhatsApp
+      </button>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== DONNÉES COMMUNES PAR VILLE =====
+const communesData = {
+  'Abidjan': ['Abobo', 'Adjamé', 'Attécoubé', 'Cocody', 'Koumassi', 'Marcory', 'Plateau', 'Port-Bouët', 'Treichville', 'Yopougon', 'Bingerville', 'Songon'],
+  'Bouaké': ['Bouaké Centre', 'Koko', 'Air France', 'Témplé', 'Dar Es Salam', 'N\'zuésssi'],
+  'Daloa': ['Daloa Centre', 'Lobia', 'Tazibouo', 'Séwéké'],
+  'San-Pédro': ['San-Pédro Centre', 'Bardot', 'Bardo', 'Grand-Béréby'],
+  'Yamoussoukro': ['Yamoussoukro Centre', 'Dioulakro', 'Morofé', 'Abatta'],
+  'Korhogo': ['Korhogo Centre', 'Soko', 'Sinématiali', 'Dikodougou'],
+  'Man': ['Man Centre', 'Logoualé', 'Facobly', 'Kouibly'],
+  'Gagnoa': ['Gagnoa Centre', 'Bayota', 'Gnégouiné', 'Guibéroua'],
+  'Divo': ['Divo Centre', 'Guitry', 'Hiré', 'Lakota'],
+  'Abengourou': ['Abengourou Centre', 'Agnibilékrou', 'Bettié', 'Aniassué'],
+  'Autre': ['Préciser dans le message']
+};
+
+const fraisLivraison = {
+  'Abidjan': 'Gratuit ou selon la commune',
+  'Bouaké': 'Livraison disponible',
+  'Daloa': 'Livraison disponible',
+  'San-Pédro': 'Livraison disponible',
+  'Yamoussoukro': 'Livraison disponible',
+  'Korhogo': 'Livraison disponible',
+  'Man': 'Livraison disponible',
+  'Gagnoa': 'Livraison disponible',
+  'Divo': 'Livraison disponible',
+  'Abengourou': 'Livraison disponible',
+  'Autre': 'Contactez-nous pour confirmer'
+};
+
+// ===== ÉTAT =====
+let currentMaillot = '', currentMeta = '', currentEmoji = '👕';
+let selectedTaille = '', quantity = 1;
+
+// ===== FILTRE =====
+function filterMaillots(cat, btn) {
+  document.querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.querySelectorAll('.maillot-card').forEach(card => {
+    card.style.display = (cat === 'tous' || card.dataset.cat === cat) ? 'block' : 'none';
+  });
+}
+
+// ===== TAILLE CATALOGUE =====
+function selectTaille(el) {
+  const parent = el.closest('.maillot-tailles');
+  parent.querySelectorAll('.taille-pill').forEach(t => t.classList.remove('selected'));
+  el.classList.add('selected');
+}
+
+// ===== MODAL =====
+function openModal(name, emoji, meta, card) {
+  currentMaillot = name; currentMeta = meta; currentEmoji = emoji;
+  // Récupérer version et prix depuis la carte
+  var versionEl = card ? card.querySelector('[style*="text-transform:uppercase"]') : null;
+  var priceEl = card ? card.querySelector('.maillot-prix') : null;
+  var version = versionEl ? versionEl.textContent.trim() : '';
+  var price = priceEl ? priceEl.textContent.trim() : '';
+  var vColor = version.includes('Supporteur') ? '#16A34A' : version.includes('Player') ? '#1A4FBF' : '#DC2626';
+  var badge = document.getElementById('modal-version-badge');
+  var priceSpan = document.getElementById('modal-price');
+  if(badge){ badge.textContent = version; badge.style.background = vColor + '18'; badge.style.color = vColor; badge.style.border = '1px solid ' + vColor + '40'; }
+  if(priceSpan){ priceSpan.textContent = price; }
+  document.getElementById('recap-version') && (document.getElementById('recap-version').textContent = version);
+  document.getElementById('recap-prix') && (document.getElementById('recap-prix').textContent = price);
+  window._currentVersion = version; window._currentPrice = price;
+  selectedTaille = ''; quantity = 1;
+  document.getElementById('modal-name').textContent = name;
+  document.getElementById('modal-meta').textContent = meta;
+  var w = document.getElementById('modal-emoji-wrapper'); w.innerHTML = '<img src="' + emoji + '" style="width:100%;height:100%;object-fit:cover;">';
+  document.getElementById('modal-taille-selected').textContent = 'Taille : non sélectionnée';
+  document.getElementById('qty-display').textContent = '1';
+  document.getElementById('ville-select').value = '';
+  document.getElementById('commune-select').innerHTML = '<option value="">— Choisir d\'abord une ville —</option>';
+  document.getElementById('livraison-info').classList.remove('visible');
+  document.getElementById('adresse-detail').value = '';
+  document.getElementById('order-recap').style.display = 'none';
+  document.querySelectorAll('.modal-taille-btn').forEach(b => b.classList.remove('active'));
+  // Pré-sélectionner taille si choisie sur la carte
+  const selected = card ? card.querySelector('.taille-pill.selected') : null;
+  if (selected) {
+    setTaille(selected.textContent.trim(), null);
+    document.querySelectorAll('.modal-taille-btn').forEach(b => { if(b.textContent.trim() === selected.textContent.trim()) b.classList.add('active'); });
+  }
+  document.getElementById('modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// ===== TAILLE MODAL =====
+function setTaille(t, btn) {
+  selectedTaille = t;
+  document.getElementById('modal-taille-selected').textContent = 'Taille : ' + t;
+  if (btn) {
+    document.querySelectorAll('.modal-taille-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+  }
+  updateRecap();
+}
+
+// ===== QUANTITÉ =====
+function changeQty(delta) {
+  quantity = Math.max(1, Math.min(10, quantity + delta));
+  document.getElementById('qty-display').textContent = quantity;
+  updateRecap();
+}
+
+// ===== COMMUNES =====
+function updateCommunes() {
+  const ville = document.getElementById('ville-select').value;
+  const select = document.getElementById('commune-select');
+  document.getElementById('livraison-info').classList.remove('visible');
+  if (!ville) {
+    select.innerHTML = '<option value="">— Choisir d\'abord une ville —</option>';
+    return;
+  }
+  const communes = communesData[ville] || [];
+  select.innerHTML = '<option value="">— Choisir une commune —</option>';
+  communes.forEach(c => {
+    const opt = document.createElement('option');
+    opt.value = c; opt.textContent = c;
+    select.appendChild(opt);
+  });
+  updateRecap();
+}
+
+function updateLivraisonInfo() {
+  const ville = document.getElementById('ville-select').value;
+  const commune = document.getElementById('commune-select').value;
+  const info = document.getElementById('livraison-info');
+  const infoText = document.getElementById('livraison-info-text');
+  if (ville && commune) {
+    infoText.textContent = '🚚 ' + (fraisLivraison[ville] || 'Livraison disponible') + ' — ' + commune;
+    info.classList.add('visible');
+  }
+  updateRecap();
+}
+
+function updateRecap() {
+  const ville = document.getElementById('ville-select').value;
+  const commune = document.getElementById('commune-select').value;
+  const recap = document.getElementById('order-recap');
+  if (selectedTaille && ville && commune) {
+    recap.style.display = 'block';
+    document.getElementById('recap-maillot').textContent = currentMaillot;
+    document.getElementById('recap-taille').textContent = selectedTaille;
+    document.getElementById('recap-qty').textContent = quantity + ' maillot' + (quantity > 1 ? 's' : '');
+    document.getElementById('recap-livraison').textContent = commune + ', ' + ville;
+  }
+}
+
+// ===== WHATSAPP =====
+function sendWhatsApp() {
+  const ville = document.getElementById('ville-select').value;
+  const commune = document.getElementById('commune-select').value;
+  const adresse = document.getElementById('adresse-detail').value;
+  if (!selectedTaille) { alert('Veuillez choisir une taille.'); return; }
+  if (!ville || !commune) { alert('Veuillez sélectionner votre ville et commune.'); return; }
+  const livraison = commune + ', ' + ville + (adresse ? '\n📍 Précision : ' + adresse : '');
+  const version = window._currentVersion || '';
+  const price = window._currentPrice || '';
+  const msg =
+`Bonjour AZKA Football Jersey ! 👋
+
+Je souhaite commander :
+👕 *${currentMaillot}*
+🏷️ ${currentMeta}
+📋 Version : *${version}*
+💰 Prix : *${price}*
+📏 Taille : *${selectedTaille}*
+🔢 Quantité : *${quantity} maillot${quantity > 1 ? 's' : ''}*
+
+📦 Livraison à :
+${livraison}
+
+Merci de me confirmer la disponibilité et le prix ! 🙏`;
+  window.open('https://wa.me/2250596696399?text=' + encodeURIComponent(msg), '_blank');
+}
+
+// ===== NAV SCROLL =====
+window.addEventListener('scroll', () => {
+  document.querySelector('nav').style.boxShadow = window.scrollY > 10 ? '0 2px 16px rgba(0,0,0,0.07)' : 'none';
+});
+</script>
+</body>
+</html>
